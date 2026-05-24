@@ -344,16 +344,18 @@ export default function CatalogPage() {
           </button>
 
           {/* Simulate Latency Checkbox */}
-          <label className="flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium border border-violet-500/20 bg-violet-500/5 cursor-pointer hover:bg-violet-500/10 text-violet-300 transition-all select-none">
-            <input
-              type="checkbox"
-              checked={simulateDelay}
-              onChange={(e) => setSimulateDelay(e.target.checked)}
-              className="accent-violet-500 rounded border-white/10"
-            />
-            <Zap className="w-3.5 h-3.5 text-violet-400" />
-            <span>Simulate DB Latency (2s)</span>
-          </label>
+          {process.env.NODE_ENV === 'development' && (
+            <label className="flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium border border-violet-500/20 bg-violet-500/5 cursor-pointer hover:bg-violet-500/10 text-violet-300 transition-all select-none">
+              <input
+                type="checkbox"
+                checked={simulateDelay}
+                onChange={(e) => setSimulateDelay(e.target.checked)}
+                className="accent-violet-500 rounded border-white/10"
+              />
+              <Zap className="w-3.5 h-3.5 text-violet-400" />
+              <span>Simulate DB Latency (2s)</span>
+            </label>
+          )}
         </div>
       </div>
 
