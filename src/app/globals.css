@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Premium Cyberpunk / High-end Dark Theme colors */
+  --bg-deep: #05050a;
+  --bg-card: rgba(13, 13, 23, 0.65);
+  --bg-input: rgba(20, 20, 35, 0.8);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(139, 92, 246, 0.35);
+
+  --neon-indigo: #6366f1;
+  --neon-violet: #8b5cf6;
+  --neon-rose: #f43f5e;
+  --neon-cyan: #06b6d4;
+  --neon-emerald: #10b981;
+  --neon-amber: #f59e0b;
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Premium Utilities */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card {
+  background: rgba(18, 18, 30, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: 0 12px 30px 0 rgba(139, 92, 246, 0.15);
+}
+
+.glow-text-violet {
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(6, 116, 212, 0.5);
+}
+
+.glow-text-rose {
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.5);
+}
+
+.neon-btn-violet {
+  background: linear-gradient(135deg, var(--neon-indigo) 0%, var(--neon-violet) 100%);
+  box-shadow: 0 4px 20px 0 rgba(139, 92, 246, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.neon-btn-violet:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px 0 rgba(139, 92, 246, 0.5);
+  filter: brightness(1.1);
+}
+
+.neon-btn-violet:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.neon-btn-rose {
+  background: linear-gradient(135deg, var(--neon-rose) 0%, #e11d48 100%);
+  box-shadow: 0 4px 20px 0 rgba(244, 63, 94, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.neon-btn-rose:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px 0 rgba(244, 63, 94, 0.5);
+  filter: brightness(1.1);
+}
+
+.neon-btn-rose:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+  }
+}
+
+.pulse-glow-border {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s infinite linear;
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 13, 23, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-violet);
+}
+
+/* Custom styled badge */
+.badge-neon {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+/* Typography Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
